@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Bài Blog - MyBlog</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="css/blog.css">
+</head>
+<body>
+    <div id="app"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="js/services/api.js"></script>
+    <script src="js/vue-post-blog.js"></script>
+                <div class="form-group">
+                    <label for="title">Tiêu Đề Bài Viết *</label>
+                    <input type="text" id="title" name="title" placeholder="Nhập tiêu đề bài viết" required>
+                    <small>Tiêu đề phải có ít nhất 5 ký tự</small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="category">Danh Mục *</label>
+                        <select id="category" name="category" required>
+                            <option value="">-- Chọn Danh Mục --</option>
+                            <option value="programming">Lập Trình</option>
+                            <option value="design">Thiết Kế</option>
+                            <option value="tips">Tips & Tricks</option>
+                            <option value="tutorial">Tutorial</option>
+                            <option value="other">Khác</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tags">Tags</label>
+                        <input type="text" id="tags" name="tags" placeholder="javascript, web, html (cách nhau bằng dấu phẩy)">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="summary">Tóm Tắt *</label>
+                    <textarea id="summary" name="summary" rows="3" placeholder="Viết tóm tắt ngắn gọn về nội dung bài viết" required></textarea>
+                    <small>Tóm tắt giúp người đọc hiểu nhanh nội dung của bài viết</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="content">Nội Dung Bài Viết *</label>
+                    <div class="editor-toolbar">
+                        <button type="button" class="toolbar-btn" title="Bold"><i class="fas fa-bold"></i></button>
+                        <button type="button" class="toolbar-btn" title="Italic"><i class="fas fa-italic"></i></button>
+                        <button type="button" class="toolbar-btn" title="Underline"><i class="fas fa-underline"></i></button>
+                        <div class="toolbar-separator"></div>
+                        <button type="button" class="toolbar-btn" title="Link"><i class="fas fa-link"></i></button>
+                        <button type="button" class="toolbar-btn" title="Image"><i class="fas fa-image"></i></button>
+                        <button type="button" class="toolbar-btn" title="Code"><i class="fas fa-code"></i></button>
+                        <div class="toolbar-separator"></div>
+                        <button type="button" class="toolbar-btn" title="List"><i class="fas fa-list"></i></button>
+                        <button type="button" class="toolbar-btn" title="Quote"><i class="fas fa-quote-left"></i></button>
+                    </div>
+                    <textarea id="content" name="content" rows="12" placeholder="Viết nội dung bài viết của bạn tại đây..." required></textarea>
+                    <small>Hỗ trợ Markdown</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="cover">Ảnh Bìa</label>
+                    <div class="file-upload">
+                        <input type="file" id="cover" name="cover" accept="image/*">
+                        <label for="cover" class="file-upload-label">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span>Chọn ảnh hoặc kéo thả</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="published" id="published">
+                        <span>Công khai bài viết ngay sau khi tạo</span>
+                    </label>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Đăng Bài
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="window.history.back()">
+                        <i class="fas fa-times"></i> Hủy
+                    </button>
+                    <button type="button" class="btn btn-outline">
+                        <i class="fas fa-save"></i> Lưu Nháp
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer bg-dark text-white text-center py-4 mt-5">
+        <p class="mb-0">&copy; 2026 MyBlog. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="js/post-blog.js"></script>
+</body>
+</html>

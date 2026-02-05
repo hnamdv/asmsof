@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bình Luận - MyBlog</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="css/blog.css">
+</head>
+<body>
+    <div id="app"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="js/services/api.js"></script>
+    <script src="js/vue-comments.js"></script>
+                    <li class="nav-item">
+                        <a class="nav-link" href="change-password.html">Đổi MK</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-light text-danger ms-2" href="login.html">Đăng Xuất</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="comments-wrapper">
+            <div class="comments-header">
+                <h1>Bình Luận Của Bạn</h1>
+                <p>Quản lý và xem tất cả bình luận đã gửi</p>
+                <div class="filter-bar">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchComments" placeholder="Tìm kiếm bình luận...">
+                    </div>
+                    <select id="filterComments" class="filter-select">
+                        <option value="">Tất Cả</option>
+                        <option value="pending">Chờ Duyệt</option>
+                        <option value="approved">Đã Duyệt</option>
+                        <option value="rejected">Bị Từ Chối</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="comments-list">
+                <div class="comment-item">
+                    <div class="comment-header">
+                        <div class="commenter-info">
+                            <img src="https://via.placeholder.com/40" alt="Avatar" class="commenter-avatar">
+                            <div>
+                                <h4 class="commenter-name">Nguyễn Văn A</h4>
+                                <span class="comment-date">2 giờ trước</span>
+                            </div>
+                        </div>
+                        <span class="comment-status status-approved">Đã Duyệt</span>
+                    </div>
+                    <div class="comment-content">
+                        <p class="comment-post-title">Trên bài: <a href="#">Hướng Dẫn Học JavaScript Từ Cơ Bản</a></p>
+                        <p class="comment-text">Bài viết này rất hữu ích! Tôi đã học được rất nhiều điều mới. Cảm ơn bạn vì những giải thích rõ ràng và dễ hiểu.</p>
+                    </div>
+                    <div class="comment-actions">
+                        <button class="action-btn reply-btn" onclick="replyComment(this)">
+                            <i class="fas fa-reply"></i> Trả Lời
+                        </button>
+                        <button class="action-btn delete-btn" onclick="deleteComment(this)">
+                            <i class="fas fa-trash"></i> Xóa
+                        </button>
+                    </div>
+                    <div class="reply-form" style="display: none;">
+                        <textarea placeholder="Viết trả lời..."></textarea>
+                        <div class="form-buttons">
+                            <button class="btn btn-small btn-primary">Gửi</button>
+                            <button class="btn btn-small btn-secondary" onclick="cancelReply(this)">Hủy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comment-item">
+                    <div class="comment-header">
+                        <div class="commenter-info">
+                            <img src="https://via.placeholder.com/40" alt="Avatar" class="commenter-avatar">
+                            <div>
+                                <h4 class="commenter-name">Trần Thị B</h4>
+                                <span class="comment-date">5 giờ trước</span>
+                            </div>
+                        </div>
+                        <span class="comment-status status-approved">Đã Duyệt</span>
+                    </div>
+                    <div class="comment-content">
+                        <p class="comment-post-title">Trên bài: <a href="#">CSS Grid - Tạo Layout Hiện Đại</a></p>
+                        <p class="comment-text">Mình có một câu hỏi, CSS Grid có tương thích với các trình duyệt cũ không? Làm sao để fallback?</p>
+                    </div>
+                    <div class="comment-actions">
+                        <button class="action-btn reply-btn" onclick="replyComment(this)">
+                            <i class="fas fa-reply"></i> Trả Lời
+                        </button>
+                        <button class="action-btn delete-btn" onclick="deleteComment(this)">
+                            <i class="fas fa-trash"></i> Xóa
+                        </button>
+                    </div>
+                </div>
+
+                <div class="comment-item">
+                    <div class="comment-header">
+                        <div class="commenter-info">
+                            <img src="https://via.placeholder.com/40" alt="Avatar" class="commenter-avatar">
+                            <div>
+                                <h4 class="commenter-name">Lê Văn C</h4>
+                                <span class="comment-date">1 ngày trước</span>
+                            </div>
+                        </div>
+                        <span class="comment-status status-pending">Chờ Duyệt</span>
+                    </div>
+                    <div class="comment-content">
+                        <p class="comment-post-title">Trên bài: <a href="#">React Hooks - Khám Phá Tính Năng Mới</a></p>
+                        <p class="comment-text">Bài viết hay quá! Mình cũng đang học React Hooks, có thể chia sẻ thêm về useContext không?</p>
+                    </div>
+                    <div class="comment-actions">
+                        <button class="action-btn reply-btn" onclick="replyComment(this)">
+                            <i class="fas fa-reply"></i> Trả Lời
+                        </button>
+                        <button class="action-btn delete-btn" onclick="deleteComment(this)">
+                            <i class="fas fa-trash"></i> Xóa
+                        </button>
+                    </div>
+                </div>
+
+                <div class="comment-item">
+                    <div class="comment-header">
+                        <div class="commenter-info">
+                            <img src="https://via.placeholder.com/40" alt="Avatar" class="commenter-avatar">
+                            <div>
+                                <h4 class="commenter-name">Phạm Hữu D</h4>
+                                <span class="comment-date">2 ngày trước</span>
+                            </div>
+                        </div>
+                        <span class="comment-status status-rejected">Bị Từ Chối</span>
+                    </div>
+                    <div class="comment-content">
+                        <p class="comment-post-title">Trên bài: <a href="#">Hướng Dẫn Học JavaScript Từ Cơ Bản</a></p>
+                        <p class="comment-text">Spam comment...</p>
+                    </div>
+                    <div class="comment-actions">
+                        <button class="action-btn delete-btn" onclick="deleteComment(this)">
+                            <i class="fas fa-trash"></i> Xóa
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <a href="#" class="page-link prev"><i class="fas fa-chevron-left"></i></a>
+                <a href="#" class="page-link active">1</a>
+                <a href="#" class="page-link">2</a>
+                <a href="#" class="page-link">3</a>
+                <a href="#" class="page-link next"><i class="fas fa-chevron-right"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer bg-dark text-white text-center py-4 mt-5">
+        <p class="mb-0">&copy; 2026 MyBlog. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="js/comments.js"></script>
+</body>
+</html>
